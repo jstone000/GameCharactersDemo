@@ -8,7 +8,7 @@ var logger = LogManager.Setup().LoadConfigurationFromFile(path).GetCurrentClassL
 
 logger.Info("Program started");
 
-// deserialize mario json from file into List<Mario>
+// deserialize mario, donkey kong, and street fighter json from file into List<Character>
 string marioFileName = "mario.json";
 List<Mario> marios = [];
 
@@ -18,6 +18,25 @@ if (File.Exists(marioFileName))
     marios = JsonSerializer.Deserialize<List<Mario>>(File.ReadAllText(marioFileName))!;
     logger.Info($"File deserialized {marioFileName}");
 }
+string donkeyKongFileName = "dk.json";
+List<DonkeyKong> donkeyKongs = [];
+
+// check if file exists before trying to read it
+if (File.Exists(donkeyKongFileName))
+{
+    donkeyKongs = JsonSerializer.Deserialize<List<DonkeyKong>>(File.ReadAllText(donkeyKongFileName))!;
+    logger.Info($"File deserialized {donkeyKongFileName}");
+}
+string streetFighterFileName = "sf2.json";
+List<StreetFighter> streetFighters = [];
+
+// check if file exists before trying to read it
+if (File.Exists(streetFighterFileName))
+{
+    streetFighters = JsonSerializer.Deserialize<List<StreetFighter>>(File.ReadAllText(streetFighterFileName))!;
+    logger.Info($"File deserialized {streetFighterFileName}");
+}
+
 
 do
 {
@@ -25,6 +44,15 @@ do
     Console.WriteLine("1) Display Mario Characters");
     Console.WriteLine("2) Add Mario Character");
     Console.WriteLine("3) Remove Mario Character");
+    Console.WriteLine("====================================");
+    Console.WriteLine("4) Display Donkey Kong Characters");
+    Console.WriteLine("5) Add Donkey Kong Character");
+    Console.WriteLine("6) Remove Donkey Kong Character");
+    Console.WriteLine("====================================");
+    Console.WriteLine("7) Display Street Fighter Characters");
+    Console.WriteLine("8) Add Street Fighter Character");
+    Console.WriteLine("9) Remove Street Fighter Character");
+    Console.WriteLine("====================================");
     Console.WriteLine("Enter to quit");
 
     // input selection
@@ -81,6 +109,118 @@ do
 
                 // save updated list to file
                 File.WriteAllText(marioFileName, JsonSerializer.Serialize(marios));
+
+                logger.Info($"Character Id {Id} removed");
+            }
+        }
+        else
+        {
+            logger.Error("Invalid Id");
+        }
+    } else if (choice == "4")
+    {
+        // Display Donkey Kong Characters
+        foreach (var c in donkeyKongs)
+        {
+            Console.WriteLine(c.Display());
+        }
+    } else if (choice == "5")
+    {
+        // Add Donkey Kong Character
+
+        // Generate unique Id (1 if empty, otherwise max + 1)
+        DonkeyKong dk = new()
+        {
+            Id = donkeyKongs.Count == 0 ? 1 : donkeyKongs.Max(c => c.Id) + 1
+        };
+
+        // prompt user for character details
+        InputCharacter(dk);
+
+        // Add Character to list
+        donkeyKongs.Add(dk);
+
+        // save updated list to file
+        File.WriteAllText(donkeyKongFileName, JsonSerializer.Serialize(donkeyKongs));
+
+        logger.Info($"DK character added: {dk.Name}");
+    } else if (choice == "6")
+    {
+        // Remove Donkey Kong Character
+        Console.WriteLine("Enter the Id of the character to remove:");
+
+        if (UInt32.TryParse(Console.ReadLine(), out UInt32 Id))
+        {
+            // find character by Id
+            DonkeyKong? character = donkeyKongs.FirstOrDefault(c => c.Id == Id);
+
+            if (character == null)
+            {
+                logger.Error($"Character Id {Id} not found");
+            }
+            else
+            {
+                // remove character from list
+                donkeyKongs.Remove(character);
+
+                // save updated list to file
+                File.WriteAllText(donkeyKongFileName, JsonSerializer.Serialize(donkeyKongs));
+
+                logger.Info($"Character Id {Id} removed");
+            }
+        }
+        else
+        {
+            logger.Error("Invalid Id");
+        }
+    } else if (choice == "7")
+    {
+        // Display Street Fighter Characters
+        foreach (var c in streetFighters)
+        {
+            Console.WriteLine(c.Display());
+        }
+    } else if (choice == "8")
+    {
+        // Add Street Fighter Character
+
+        // Generate unique Id (1 if empty, otherwise max + 1)
+        StreetFighter sf = new()
+        {
+            Id = streetFighters.Count == 0 ? 1 : streetFighters.Max(c => c.Id) + 1
+        };
+
+        // prompt user for character details
+        InputCharacter(sf);
+
+        // Add Character to list
+        streetFighters.Add(sf);
+
+        // save updated list to file
+        File.WriteAllText(streetFighterFileName, JsonSerializer.Serialize(streetFighters));
+
+        logger.Info($"SF character added: {sf.Name}");
+    } else if (choice == "9")
+    {
+        // Remove Street Fighter Character
+        Console.WriteLine("Enter the Id of the character to remove:");
+
+        if (UInt32.TryParse(Console.ReadLine(), out UInt32 Id))
+        {
+            // find character by Id
+            StreetFighter? character = streetFighters.FirstOrDefault(c => c.Id == Id);
+
+            if (character == null)
+            {
+                logger.Error($"Character Id {Id} not found");
+            }
+            else
+            {
+                // remove character from list
+                streetFighters.Remove(character);
+
+                // save updated list to file
+                File.WriteAllText(streetFighterFileName, JsonSerializer.Serialize(streetFighters));
 
                 logger.Info($"Character Id {Id} removed");
             }
