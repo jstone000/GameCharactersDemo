@@ -26,6 +26,10 @@ do
   if (choice == "1")
   {
     // Display Mario Characters
+    foreach(var d in marios)
+    {
+      Console.WriteLine(d.Display());
+    }
   }
   else if (choice == "2")
   {
