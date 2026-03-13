@@ -263,6 +263,37 @@ do
         }
         
      }
+    } else if (choice == "11")
+    {
+        // Edit Donkey Kong Character
+        Console.WriteLine("Enter the Id of the character to edit:");
+
+        if (UInt32.TryParse(Console.ReadLine(), out UInt32 Id))
+        {
+            // Find the index of the character to edit
+            int index = donkeyKongs.FindIndex(c => c.Id == Id);
+
+            if (index == -1)
+            {
+                logger.Error($"Character Id {Id} not found");
+            }
+            else
+            {
+                // Get the character to edit
+                DonkeyKong character = donkeyKongs[index];
+
+                Console.WriteLine("Editing character. Leave field blank to keep current value.");
+
+                // Re-use InputCharacter method to update character details
+                InputCharacter(character);
+
+                // save updated list to file
+                File.WriteAllText(donkeyKongFileName, JsonSerializer.Serialize(donkeyKongs));
+
+                logger.Info($"Character Id {Id} edited");
+        }
+        
+     }
     }
     else if (string.IsNullOrEmpty(choice))
     {
