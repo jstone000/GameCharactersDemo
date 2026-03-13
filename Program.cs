@@ -44,14 +44,17 @@ do
     Console.WriteLine("1) Display Mario Characters");
     Console.WriteLine("2) Add Mario Character");
     Console.WriteLine("3) Remove Mario Character");
+    Console.WriteLine("10) Edit Mario Character");
     Console.WriteLine("====================================");
     Console.WriteLine("4) Display Donkey Kong Characters");
     Console.WriteLine("5) Add Donkey Kong Character");
     Console.WriteLine("6) Remove Donkey Kong Character");
+    Console.WriteLine("11) Edit Donkey Kong Character");
     Console.WriteLine("====================================");
     Console.WriteLine("7) Display Street Fighter Characters");
     Console.WriteLine("8) Add Street Fighter Character");
     Console.WriteLine("9) Remove Street Fighter Character");
+    Console.WriteLine("12) Edit Street Fighter Character");
     Console.WriteLine("====================================");
     Console.WriteLine("Enter to quit");
 
