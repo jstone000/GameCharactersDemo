@@ -294,7 +294,41 @@ do
         }
         
      }
+    } else if (choice == "12")
+{
+    // Edit Street Fighter Character
+    Console.WriteLine("Enter the Id of the character to edit:");
+
+    if (UInt32.TryParse(Console.ReadLine(), out UInt32 Id))
+    {
+        // Find the index of the character
+        int index = streetFighters.FindIndex(c => c.Id == Id);
+
+        if (index == -1)
+        {
+            logger.Error($"Character Id {Id} not found");
+        }
+        else
+        {
+            // Get the character
+            StreetFighter character = streetFighters[index];
+
+            Console.WriteLine("Editing character. Leave fields blank to keep current values.");
+
+            // Re-use InputCharacter to update fields
+            InputCharacter(character);
+
+            // Save updated list
+            File.WriteAllText(streetFighterFileName, JsonSerializer.Serialize(streetFighters));
+
+            logger.Info($"SF Character Id {Id} edited");
+        }
     }
+    else
+    {
+        logger.Error("Invalid Id");
+    }
+}
     else if (string.IsNullOrEmpty(choice))
     {
         // exit loop if user presses Enter
